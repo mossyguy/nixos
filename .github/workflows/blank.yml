@@ -16,7 +16,7 @@ jobs:
       - name: Build kotlin-lsp
         run: NIXPKGS_ALLOW_UNFREE=1 nix build .#kotlin-lsp --impure --print-build-logs
 
-      - name: Smoke test binary
+      - name: Test kotlin-lsp
         run: |
-          ./result/bin/kotlin-lsp --help || true
+          ./result/bin/kotlin-lsp --idle-timeout=10s || true
           ls -la ./result/share/kotlin-lsp
