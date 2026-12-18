@@ -1,0 +1,22 @@
+name: Test kotlin-lsp (macOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-darwin:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build kotlin-lsp
+        run: nix build .#kotlin-lsp --print-build-logs
+
+      - name: Smoke test binary
+        run: |
+          ./result/bin/kotlin-lsp --help || true
+          ls -la ./result/share/kotlin-lsp
